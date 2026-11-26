@@ -1,0 +1,12 @@
+export type MacauGame = "baccarat" | "sicbo" | "dragontiger" | "fantan";
+export const MACAU_SOURCE_SHA256: string;
+export const MACAU_MATH: { version: string; decks: number; maxSpots: number; games: Record<MacauGame, { name: string; zh: string }>; sicboTotal: Record<number, number> };
+export function macauDeal(game: MacauGame, rand: () => number): any;
+export function macauSpots(game: MacauGame): string[];
+export function macauReturn(game: MacauGame, spot: string, outcome: any): number;
+export function macauSpotOk(game: MacauGame, spot: string): boolean;
+export function macauClasses(game: MacauGame): any[];
+export function macauCard(i: number): { r: number; s: number };
+export function macauDraw(rand: () => number, n: number): { r: number; s: number }[];
+export function baccaratTotal(cards: { r: number; s: number }[]): number;
+export function bacFeat(outcome: any): { pt: number; bt: number; pn: number; bn: number; pp: boolean; bp: boolean; ps: boolean; bs: boolean };

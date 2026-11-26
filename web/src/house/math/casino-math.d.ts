@@ -1,0 +1,37 @@
+export type ChipGame = "roulette" | "craps" | "fishprawncrab" | "threecard" | "moneywheel";
+export type HandGame = "blackjack" | "videopoker" | "paigow" | "pan9" | "tcpoker" | "caribbean" | "holdem" | "showhand";
+export interface Card { r: number; s: number }
+export interface Shoe { size: number; card(k: number): Card }
+export const CASINO_SOURCE_SHA256: string;
+export const CASINO_MATH: { version: string; maxSpots: number; chips: Record<ChipGame, { name: string; zh?: string; den: number }>; hands: Record<HandGame, { name: string; zh?: string; maxX: number }>; [k: string]: any };
+export function cmShoe(rand: () => number, decks: number, ranks?: number[] | null, jokers?: number): Shoe;
+export function cmShoeFor(game: string, rand: () => number): Shoe;
+export function cmCmp(a: number[], b: number[]): number;
+export function csDen(game: ChipGame): number;
+export function csDeal(game: ChipGame, rand: () => number): any;
+export function csSpots(game: ChipGame): string[];
+export function csSpotOk(game: ChipGame, spot: string): boolean;
+export function csReturn(game: ChipGame, spot: string, outcome: any): number;
+export function csSpotMax(game: ChipGame, spot: string): number;
+export function csClasses(game: ChipGame): any[] | null;
+export function csLayoutError(game: ChipGame, bets: Record<string, bigint | number>): string | null;
+export function hgStart(game: HandGame, shoe: Shoe): any;
+export function hgAct(game: HandGame, st: any, shoe: Shoe, action: string, arg?: any): any;
+export function hgView(game: HandGame, st: any): any;
+export function bjValue(cards: Card[]): { t: number; soft: boolean };
+export function bjCan(st: any): Record<string, boolean>;
+export function vpEval(hand: Card[]): string | null;
+export function pgEval5(cards: Card[]): number[];
+export function pgEval2(cards: Card[]): number[];
+export function pgSplit(cards: Card[], low: number[]): { high: Card[]; low: Card[] };
+export function pgLegal(high: Card[], low: Card[]): boolean;
+export function pgHouseWay(cards: Card[]): number[];
+export function pan9Total(cards: Card[]): number;
+export function threecardRank(cards: Card[]): number[];
+export function rouletteCovers(spot: string): number[];
+export const TCP_CATS: string[];
+export function tcpEval(cards: Card[]): number[];
+export function tcpQualifies(e: number[]): boolean;
+export function hmBest(cards: Card[]): number[];
+export function shEval(cards: Card[]): number[];
+export function pgEval5Plain(cards: Card[]): number[];

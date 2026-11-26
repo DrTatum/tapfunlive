@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "kind": "launcher-ui",
+  "artifactId": "tapfun-live-launcher",
+  "name": "Tap Fun Live",
+  "chainId": 97,
+  "factoryAddress": "0xded754ab2002370647c56fb1ae0a8a1b17ccfa70",
+  "configContract": "launcher-config-preview/v1",
+  "surfaces": [
+    "launcher-config",
+    "launcher-ui"
+  ],
+  "entry": "Component.tsx",
+  "reads": {
+    "raised": {
+      "functionName": "raised",
+      "returns": "uint256"
+    },
+    "targetRaise": {
+      "functionName": "targetRaise",
+      "returns": "uint256"
+    },
+    "launched": {
+      "functionName": "launched",
+      "returns": "bool"
+    },
+    "launchedToken": {
+      "functionName": "token",
+      "returns": "address"
+    },
+    "expectedToken": {
+      "functionName": "predictedToken",
+      "returns": "address"
+    },
+    "saleDeadline": {
+      "functionName": "saleDeadline",
+      "returns": "uint256"
+    },
+    "tappers": {
+      "functionName": "tappers",
+      "returns": "uint256"
+    },
+    "tapCount": {
+      "functionName": "tapCount",
+      "returns": "uint256"
+    },
+    "maxBuyBnb": {
+      "functionName": "maxBuyBnb",
+      "returns": "uint256"
+    },
+    "maxSellBnb": {
+      "functionName": "maxSellBnb",
+      "returns": "uint256"
+    },
+    "cancelled": {
+      "functionName": "cancelled",
+      "returns": "bool"
+    },
+    "creator": {
+      "functionName": "creator",
+      "returns": "address"
+    },
+    "balance": {
+      "functionName": "balanceOf",
+      "returns": "uint256",
+      "account": true
+    },
+    "claimable": {
+      "functionName": "claimable",
+      "returns": "uint256",
+      "account": true
+    },
+    "refundable": {
+      "functionName": "refundable",
+      "returns": "uint256",
+      "account": true
+    }
+  },
+  "transactions": {
+    "create": true,
+    "actions": {
+      "tapBuy": "payable",
+      "tapSell": "nonpayable",
+      "claim": "nonpayable",
+      "refund": "nonpayable"
+    }
+  }
+}
