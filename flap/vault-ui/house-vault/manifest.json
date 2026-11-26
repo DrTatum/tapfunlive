@@ -1,0 +1,20 @@
+{
+  "artifactId": "vaultui_house-vault_01M8B8KYDMQ83PBGAHPQGRE5Y6",
+  "name": "Tap Fun Live House Vault",
+  "match": {
+    "bindings": [
+      {
+        "chainId": 97,
+        "factoryAddress": "0x0000000000000000000000000000000000000001",
+        "tokenAddresses": [
+          "0xf8ac72e7adefbce6ff22d9a9238512933e247777"
+        ]
+      }
+    ]
+  },
+  "i18n": [
+    "en",
+    "zh",
+    "ko"
+  ]
+}
